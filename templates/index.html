@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="{{ url_for('enroll') }}">Enroll New User</a></li>
+                <li><a href="{{ url_for('recognize') }}">Recognize User</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Face Recognition System</h1>
+            <p>We recognize who you are.</p>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About Us</h2>
+        <p>At Face Recognition, we are dedicated to advancing face recognition technology. Our platform empowers users to easily create datasets by inputting their name and age, enabling smooth and efficient registration. With just a simple click, users can leverage our recognition feature to experience the power of face recognition technology firsthand.Click the button below to learn more about our team.</p>
+        <button id="learn-more">Learn More</button>
+        <div id="team-section" style="display: none;">
+            <h2>Meet the Team</h2>
+            <div class="team">
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/team_member2.jpg') }}" alt="Team Member 1">
+                    <h3>Abdul Mueen Shaik</h3>
+                    <p>Lead Developer - Expert in AI and Machine Learning.</p>
+                </div>
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/team_member4.jpg') }}" alt="Team Member 2">
+                    <h3>Sai Praneeth</h3>
+                    <p>Project Manager - Skilled in managing tech projects and team coordination.</p>
+                </div>
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/team_member2.jpg') }}" alt="Team Member 3">
+                    <h3>Kalyan Kollapalli</h3>
+                    <p>Data Analyst</p>
+                </div>
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/team_member4.jpg') }}" alt="Team Member 4">
+                    <h3>M Janardhan</h3>
+                    <p>Senior Tester</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Face Recognition System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('learn-more').addEventListener('click', function() {
+            var teamSection = document.getElementById('team-section');
+            if (teamSection.style.display === 'none') {
+                teamSection.style.display = 'block';
+                this.textContent = 'Show Less'; // Optional: Change button text to 'Show Less'
+                teamSection.scrollIntoView({ behavior: 'smooth' }); // Scroll to the team section
+            } else {
+                teamSection.style.display = 'none';
+                this.textContent = 'Learn More'; // Optional: Revert button text
+            }
+        });
+    </script>
+</body>
+</html>

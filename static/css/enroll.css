@@ -1,0 +1,139 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    padding-top: 60px; /* Adjusted for fixed header */
+}
+
+/* Header */
+header {
+    background-color: #172449;
+    color: #fff;
+    padding: 10px 20px;
+    text-align: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Enroll Form Section */
+.enroll {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.enroll h1 {
+    font-size: 2em;
+    color: #4676b4;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.enroll form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.enroll label {
+    font-size: 1.15em;
+    color: #4676b4;
+}
+
+.enroll input[type="text"],
+.enroll input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.enroll input[type="submit"] {
+    background-color: #0056b3;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 1.15em;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.enroll input[type="submit"]:hover {
+    background-color: #004288;
+}
+
+/* Back to Home Link */
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    font-size: 1em;
+}
+
+.back-link a {
+    color: #0056b3;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .enroll h1 {
+        font-size: 1.5em;
+    }
+
+    .enroll input[type="submit"] {
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 480px) {
+    .enroll h1 {
+        font-size: 1.2em;
+    }
+
+    .enroll input[type="submit"] {
+        font-size: 0.8em;
+    }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About Us</a></li>
+                <li><a href="{{ url_for('enroll') }}">Enroll New User</a></li>
+                <li><a href="{{ url_for('recognize') }}">Recognize User</a></li>
+            </ul>
+        </nav>
+        <h1>About Us</h1>
+    </header>
+    <main>
+        <h2>Our Mission</h2>
+        <p>We are committed to advancing the field of facial recognition technology. Our system is designed to provide accurate and efficient face recognition for various applications.</p>
+        <h2>Our Team</h2>
+        <p>Meet the team behind the technology:</p>
+        <ul>
+            <li>John Doe - Lead Developer</li>
+            <li>Jane Smith - Project Manager</li>
+            <li>Emily Johnson - Data Scientist</li>
+        </ul>
+    </main>
+    <footer>
+        <p>&copy; 2024 Face Recognition System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

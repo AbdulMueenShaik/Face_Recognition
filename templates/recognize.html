@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recognize User</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/recognize.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Home</a></li>
+                <li><a href="{{ url_for('enroll') }}">Enroll New User</a></li>
+                <li><a href="{{ url_for('recognize') }}">Recognize User</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="recognition">
+        <div id="video-container">
+            <video id="video" width="640" height="480" autoplay></video>
+        </div>
+        <div id="result-container">
+            <h2>Result:</h2>
+            <p id="result"></p>
+        </div>
+        <div class="controls">
+            <button id="start-recognition">Start Recognition</button>
+            <button id="stop-recognition">Stop Recognition</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Face Recognition System. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const video = document.getElementById('video');
+        const startButton = document.getElementById('start-recognition');
+        const stopButton = document.getElementById('stop-recognition');
+        const resultElement = document.getElementById('result');
+
+        let recognitionInterval;
+
+        function startRecognition() {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    video.srcObject = stream;
+                    recognitionInterval = setInterval(recognizeUser, 1000);
+                })
+                .catch(error => {
+                    console.error('Error accessing camera:', error);
+                });
+        }
+
+        function stopRecognition() {
+            clearInterval(recognitionInterval);
+            video.srcObject.getTracks().forEach(track => track.stop());
+            video.srcObject = null;
+        }
+
+        function recognizeUser() {
+            const canvas = document.createElement('canvas');
+            canvas.width = video.width;
+            canvas.height = video.height;
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+
+            // Send the image data to the server for recognition
+            fetch('/recognize', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ imageData: Array.from(imageData.data) })  // Convert Uint8ClampedArray to regular array
+            })
+            .then(response => response.json())
+            .then(data => {
+                resultElement.textContent = data.results.map(result => `${result.name} (${result.confidence}%)`).join(', ');
+            })
+            .catch(error => {
+                console.error('Error recognizing user:', error);
+            });
+        }
+
+        startButton.addEventListener('click', startRecognition);
+        stopButton.addEventListener('click', stopRecognition);
+    </script>
+</body>
+</html>
